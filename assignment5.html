@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patua+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="index.js" defer></script>
+</head>
+<body>
+  
+  <!--
+
+    For assignment 5 you will be creating a memory card game that allows you to reveal cards in pairs. 
+    Each card in the board contains an image of a fruit, and when pairs of cards with matching fruits are revealed, 
+    they are considered 'found'. Pairs of 'found' cards become disabled, i.e. they remain face up, and can no longer be clicked.
+
+    The game is won when all matching pairs of cards are found.
+
+    Important note: all of the card states mentioned below, 'revealed', 'found', and 'disabled' correspond to 
+    CSS classes – to change the state of a card simply add/remove those classes as necessary (you can test the 
+    effects of each by manually adding them to the HTML in the developer tools if you wish)
+
+    INSTRUCTIONS
+
+    Your solution must:
+
+    1. Fetch JSON data from https://endpoints.ch/2132/cards – this endpoint will return an array of urls. 
+    Once the data is fetched and converted to JSON, loop through the array of urls and use each url to populate 
+    the src attribute of one of the <img> tags on the page. Verify in the browser that all 8 pairs of images 
+    exist in the DOM before proceeding. Also note that the data will be returned in random order each time you
+     fetch, so you will not know the order of images on the page.
+
+    2. Attach a click listener to each div with class 'card' on the page. When this listener is triggered, you must run statements necessary to:
+
+      a) Ensure that only two (not already found) cards can be revealed at once. 
+      
+      If two cards have been revealed, subsequent clicks on hidden or disabled cards should be ignored, and subsequent clicks on the already revealed cards will hide them again.
+
+      b) Check whether the src attributes of the two revealed cards match. If so, the two cards will be considered both 'found' and 'disabled'
+
+      d) Check the number of 'found' cards. If the number of 'found' cards is equal to the total number of cards (16), add class 'win' to the body, and stop the timer.
+
+      e) Add a message to the div with id 'results' congratulating the user
+
+    Hint: an image element should not be both 'found' AND 'revealed' – these are mutually exclusive states
+
+  -->
+  <h1>Memory Game</h1>
+  <div id="game">
+    <div class="card"><img src="image/banana.png" alt="banana"></div>
+    <div class="card"><img src="image/berry.png" alt="berry"></div>
+    <div class="card"><img src="image/mango.png" alt="mango"></div>
+    <div class="card"><img src="image/melon.png" alt="melon"></div>
+    <div class="card"><img src="image/orange.png" alt="orange"></div>
+    <div class="card"><img src="image/pear.png" alt="pear"></div>
+    <div class="card"><img src="image/pineapple.png" alt="pineapple"></div>
+    <div class="card"><img src="image/watermelon.png" alt="watermelon"></div>
+    <div class="card"><img src="image/banana2.png" alt="banana"></div>
+    <div class="card"><img src="image/berry2.png" alt="berry"></div>
+    <div class="card"><img src="image/mango2.png" alt="mango"></div>
+    <div class="card"><img src="image/melon2.png" alt="melon"></div>
+    <div class="card"><img src="image/orange2.png" alt="orange"></div>
+    <div class="card"><img src="image/pear2.png" alt="pear"></div>
+    <div class="card"><img src="image/pineapple2.png" alt="pineapple"></div>
+    <div class="card"><img src="image/watermelon2.png" alt="watermelon"></div>
+  </div>
+  <div id="timer">00:00</div>
+  <div id="results"></div>
+</body>
+</html>

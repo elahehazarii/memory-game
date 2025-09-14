@@ -1,0 +1,84 @@
+:root {
+  --red: rgb(216, 56, 56)
+}
+html {
+  height: 100%;
+}
+body {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-sizing: border-box;
+  background-color: rgb(229, 215, 190);
+  font-family: 'Patua One', cursive;
+}
+body.win:after {
+  content: 'You Win!';
+  position: absolute;
+  top: 2rem;
+  font-size: 8em;
+  font-weight: bold;
+  color: var(--red);
+}
+body.win #game {
+  display: none;
+}
+body.win h1, body.win #timer {
+  display: none;
+}
+h1 {
+  margin-top: 0;
+  font-size: 3em;
+  color: var(--red);
+}
+#game {
+  display: grid;
+  grid-template-columns: repeat(4, 128px);
+  grid-template-rows: repeat(4, 128px);
+  grid-gap: 16px;
+}
+#game img {
+  width: 100%;
+  height: 100%;
+}
+.card {
+  background-color: rgb(213, 151, 135);
+  border-radius: 15px;
+  box-shadow: 2px 3px 4px rgb(0 0 0 / 30%);
+  cursor: pointer;
+  transition: transform 500ms ease;
+}
+.card.disabled {
+  cursor: default;
+  pointer-events: none;
+}
+.card.revealed img {
+  opacity: 1;
+}
+.card img {
+  opacity: 0;
+  border-radius: 15px;
+  transition: opacity 250ms ease;
+}
+.card.found {
+  background-color: rgb(144, 238, 144);
+}
+.card.found img {
+  opacity: 1;
+}
+.card:not(.disabled):hover {
+  transform: scale(1.015);
+}
+#timer {
+  margin: 2rem;
+  font-size: 2rem;
+  color: var(--red);
+}
+#results {
+  font-size: 1.5rem;
+  color: var(--red);
+  text-align: center;
+  margin-top: 1rem;
+}
